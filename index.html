@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedestrian Model Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"], ["$", "$"]],
+        displayMath: [["\\[", "\\]"]]
+      },
+      chtml: {
+        scale: 1.02
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Pedestrian Model Explorer</p>
+        <h1>Bi-Directional Corridor Demo</h1>
+        <p class="lede">
+          Switch between the baseline social force model and the Moussaid velocity-selection model.
+          Moussaid mode exposes the scanned utility field used to pick a walking direction.
+        </p>
+      </div>
+    </section>
+
+    <div class="stats sr-only" aria-hidden="true">
+      <div class="stat">
+        <span class="label">Agents</span>
+        <strong id="agentCount">0</strong>
+      </div>
+      <div class="stat">
+        <span class="label">Selected</span>
+        <strong id="selectedAgent">None</strong>
+      </div>
+      <div class="stat">
+        <span class="label">Time</span>
+        <strong id="simTime">0.0 s</strong>
+      </div>
+    </div>
+
+    <section class="content-grid">
+      <aside class="panel side-panel">
+        <div class="tab-header" role="tablist" aria-label="Simulation side panel">
+          <button class="tab-button is-active" id="controlsTab" type="button" role="tab" aria-selected="true" aria-controls="controlsPanel">Controls</button>
+          <button class="tab-button" id="explanationTab" type="button" role="tab" aria-selected="false" aria-controls="explanationPanel">Explanation</button>
+        </div>
+
+        <section class="tab-panel controls-panel is-active" id="controlsPanel" role="tabpanel" aria-labelledby="controlsTab">
+          <div class="controls">
+            <label>
+              Model
+              <select id="model">
+                <option value="sfm">SFM</option>
+                <option value="sfmaniso">SFM-AN</option>
+                <option value="sfmes">SFM-ES</option>
+                <option value="sfmnes">SFMNES</option>
+                <option value="moussaid">Moussaid</option>
+                <option value="sfmcp">SFMCP</option>
+              </select>
+            </label>
+            <label>
+              Population per side
+              <input id="population" type="range" min="8" max="45" value="22">
+              <span id="populationValue">22</span>
+            </label>
+            <label>
+              Desired speed
+              <input id="desiredSpeed" type="range" min="0.8" max="2.2" step="0.1" value="1.45">
+              <span id="desiredSpeedValue">1.45 m/s</span>
+            </label>
+            <label>
+              Relaxation time
+              <input id="relaxation" type="range" min="0.2" max="1.4" step="0.05" value="0.5">
+              <span id="relaxationValue">0.50 s</span>
+            </label>
+            <label>
+              Force scale
+              <input id="forceScale" type="range" min="8" max="50" step="1" value="20">
+              <span id="forceScaleValue">20x</span>
+            </label>
+            <label class="toggle">
+              <input id="showTrails" type="checkbox" checked>
+              <span>Show trails</span>
+            </label>
+            <label class="toggle">
+              <input id="showNoise" type="checkbox">
+              <span>SFM noise force</span>
+            </label>
+            <label class="toggle">
+              <input id="showAllVectors" type="checkbox">
+              <span>All force vectors</span>
+            </label>
+            <label class="toggle">
+              <input id="showUtilityField" type="checkbox">
+              <span>Moussaid utility field</span>
+            </label>
+            <label class="toggle model-option is-hidden" id="tiltPositionControl">
+              <input id="tiltPosition" type="checkbox">
+              <span>Tilt position</span>
+            </label>
+            <label class="toggle model-option is-hidden" id="tiltVelocityControl">
+              <input id="tiltVelocity" type="checkbox">
+              <span>Tilt velocity</span>
+            </label>
+            <div class="actions">
+              <button id="pauseButton" type="button">Pause</button>
+              <button id="resetButton" type="button">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel explainer is-hidden" id="explanationPanel" role="tabpanel" aria-labelledby="explanationTab">
+          <p class="eyebrow">Model Explanation</p>
+          <h2 id="modelTitle">SFM</h2>
+          <p id="modelSummary" class="explain-copy"></p>
+          <div class="formula-card">
+            <div class="formula-label">Core Formula</div>
+            <div id="modelFormula" class="formula"></div>
+          </div>
+          <div class="formula-card">
+            <div class="formula-label">Reading The View</div>
+            <p id="modelNotes" class="explain-copy compact"></p>
+          </div>
+          <div class="formula-card references-card">
+            <div class="formula-label">References</div>
+            <div id="modelReferences" class="references-copy"></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="panel viz">
+        <div class="legend">
+          <span><i class="swatch goal"></i>Goal / velocity</span>
+          <span><i class="swatch agent"></i>Pedestrian</span>
+          <span><i class="swatch agent-base"></i>Original pedestrian</span>
+          <span><i class="swatch wall"></i>Wall</span>
+          <span><i class="swatch noise"></i>Noise</span>
+          <span><i class="swatch total"></i>Total</span>
+          <span><i class="swatch utility"></i>Utility field</span>
+          <span><i class="swatch pred-ped"></i>Predicted pedestrian encounter</span>
+          <span><i class="swatch pred-wall"></i>Predicted wall encounter</span>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="simCanvas" width="1040" height="620" aria-label="Bi-directional corridor pedestrian simulation"></canvas>
+        </div>
+        <p class="hint">The corridor is cyclic: pedestrians exiting one side are reinserted on the opposite side to maintain steady two-way flow.</p>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

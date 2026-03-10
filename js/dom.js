@@ -1,0 +1,36 @@
+export const canvas = document.getElementById("simCanvas");
+export const ctx = canvas.getContext("2d");
+
+export const ui = {
+  model: document.getElementById("model"),
+  population: document.getElementById("population"),
+  populationValue: document.getElementById("populationValue"),
+  desiredSpeed: document.getElementById("desiredSpeed"),
+  desiredSpeedValue: document.getElementById("desiredSpeedValue"),
+  relaxation: document.getElementById("relaxation"),
+  relaxationValue: document.getElementById("relaxationValue"),
+  forceScale: document.getElementById("forceScale"),
+  forceScaleValue: document.getElementById("forceScaleValue"),
+  showTrails: document.getElementById("showTrails"),
+  showNoise: document.getElementById("showNoise"),
+  showAllVectors: document.getElementById("showAllVectors"),
+  showUtilityField: document.getElementById("showUtilityField"),
+  tiltPosition: document.getElementById("tiltPosition"),
+  tiltVelocity: document.getElementById("tiltVelocity"),
+  tiltPositionControl: document.getElementById("tiltPositionControl"),
+  tiltVelocityControl: document.getElementById("tiltVelocityControl"),
+  modelTitle: document.getElementById("modelTitle"),
+  modelSummary: document.getElementById("modelSummary"),
+  modelFormula: document.getElementById("modelFormula"),
+  modelNotes: document.getElementById("modelNotes"),
+  modelReferences: document.getElementById("modelReferences"),
+  pauseButton: document.getElementById("pauseButton"),
+  resetButton: document.getElementById("resetButton"),
+  agentCount: document.getElementById("agentCount"),
+  selectedAgent: document.getElementById("selectedAgent"),
+  simTime: document.getElementById("simTime"),
+  controlsTab: document.getElementById("controlsTab"),
+  explanationTab: document.getElementById("explanationTab"),
+  controlsPanel: document.getElementById("controlsPanel"),
+  explanationPanel: document.getElementById("explanationPanel")
+};
